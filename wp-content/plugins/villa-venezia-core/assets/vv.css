@@ -1,0 +1,71 @@
+/* Вилла Венеция — небольшие стили поверх темы. Цвета из прототипа v3. */
+:root { --vv-accent: #c4a574; --vv-dark: #1e2f26; --vv-border: #eee8df; }
+.vv-card { background: #fff; border: 1px solid var(--vv-border); border-radius: 10px; padding: 1rem 1.2rem; margin: 0 0 .9rem; }
+.vv-card > :first-child { margin-top: 0; }
+.vv-shock { background: var(--vv-dark); color: #fff; border-radius: 10px; padding: 1rem; font-weight: 600; font-size: 1.15rem; }
+.vv-draft { font-size: .8rem; color: #a06a00; background: #fff6e0; border-radius: 6px; padding: .2rem .5rem; display: inline-block; }
+.vv-small, .vv-small a { font-size: .85rem; color: #666; }
+.vv-small a { text-decoration: underline; }
+.vv-grid .vv-num { font-size: 1.6rem; font-weight: 600; color: var(--vv-accent); margin: 0; }
+.vv-grid p { margin: 0; }
+.wp-block-details { border: 1px solid var(--vv-border); border-radius: 8px; padding: .6rem .9rem; }
+.wp-block-details summary { cursor: pointer; font-weight: 600; }
+/* первый экран день → ночь */
+.vv-hero { position: relative; overflow: hidden; border-radius: 12px; padding: 0 !important; margin-bottom: 1rem; }
+.vv-hero figure { margin: 0 !important; }
+.vv-hero img { display: block; width: 100%; height: min(70vh, 640px); object-fit: cover; }
+.vv-hero .vv-hero-night { position: absolute; inset: 0; opacity: 0; transition: opacity 2s ease; }
+.vv-hero.is-night .vv-hero-night { opacity: 1; }
+.vv-hero h1 { position: absolute; left: 1.2rem; right: 1.2rem; bottom: 1.2rem; margin: 0; color: #fff; text-shadow: 0 2px 12px rgba(0,0,0,.6); font-size: clamp(1.6rem, 4.5vw, 2.8rem); }
+.vv-daynight { position: absolute; top: .8rem; right: .8rem; padding: .35rem .8rem; border: 1px solid #fff; border-radius: 6px; background: rgba(0,0,0,.35); color: #fff; cursor: pointer; }
+/* форма */
+.vv-form { display: grid; gap: .7rem; max-width: 460px; }
+.vv-form label { display: grid; gap: .25rem; font-weight: 500; }
+.vv-form select, .vv-form input { padding: .55rem .6rem; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem; }
+.vv-btn, .vv-wa-btn .wp-block-button__link { background: #25d366 !important; color: #fff !important; border: 0; border-radius: 50px; padding: .7rem 1.4rem; font-weight: 600; cursor: pointer; }
+/* плавающая кнопка WhatsApp */
+.vv-wa-float { position: fixed; bottom: 1.2rem; right: 1.2rem; background: #25d366; color: #fff !important; padding: .7rem 1.2rem; border-radius: 50px; font-weight: 600; z-index: 9999; box-shadow: 0 4px 12px rgba(0,0,0,.15); text-decoration: none !important; }
+/* cookie */
+.vv-cookie { position: fixed; left: 1rem; right: 1rem; bottom: 4.6rem; max-width: 560px; background: #fff; border: 1px solid var(--vv-border); border-radius: 10px; padding: .8rem; z-index: 9998; font-size: .9rem; box-shadow: 0 4px 12px rgba(0,0,0,.12); }
+.vv-cookie[hidden] { display: none; }
+.vv-cookie button { margin: .5rem .4rem 0 0; padding: .35rem .9rem; border-radius: 6px; border: 1px solid var(--vv-accent); background: none; cursor: pointer; }
+.vv-cookie button.vv-ok { background: var(--vv-accent); color: #fff; }
+/* полное меню внизу страницы */
+.vv-footer-menu { background: #f0ebe3; padding: 1.2rem; border-radius: 10px; margin-top: 2rem; }
+.vv-footer-menu h3 { margin: 0 0 .6rem; }
+.vv-footer-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
+.vv-footer-list a { padding: .3rem .5rem; border-radius: 6px; }
+.vv-footer-list a:hover { background: var(--vv-accent); color: #fff; }
+@media (max-width: 700px) { .vv-footer-list { flex-direction: column; } .vv-grid { display: grid !important; grid-template-columns: 1fr 1fr; } }
+/* шапка в цветах прототипа: тёмный фон, светлый логотип */
+.site-header .ast-primary-header-bar, .ast-mobile-header-wrap .ast-primary-header-bar, .main-header-bar { background: var(--vv-dark) !important; border-bottom: 0 !important; }
+.site-header .main-header-menu > .menu-item > .menu-link, .site-header .ast-menu-toggle, .site-header .menu-toggle, .ast-header-break-point .main-header-menu .menu-link { color: #fff !important; }
+.site-header .sub-menu { background: var(--vv-dark) !important; }
+.site-header .sub-menu .menu-link { color: #fff !important; }
+.site-header .menu-toggle .ast-mobile-svg { fill: #fff !important; }
+.custom-logo-link + .ast-site-title-wrap, .site-logo-img + .ast-site-title-wrap { display: none; }
+.site-header .custom-logo { max-height: 48px; width: auto; }
+/* фото в тексте не во весь экран */
+.entry-content > .wp-block-image img { max-height: 560px; width: auto; margin: 0 auto; display: block; }
+.entry-content .wp-block-gallery { margin-bottom: 1rem; }
+.entry-content .wp-block-video video { max-height: 640px; width: auto; margin: 0 auto; display: block; }
+.vv-cookie button { color: var(--vv-dark); }
+.vv-cookie button.vv-ok { color: #fff; }
+@media (max-width: 700px) { .entry-content > .wp-block-image img { max-height: 420px; } .vv-hero img { height: 62vh; } }
+.vv-hero h1, .vv-daynight { z-index: 2; }
+.entry-content .vv-footer-list a, .vv-footer-list a { color: var(--vv-dark) !important; text-decoration: underline; }
+/* плитки утверждённых блоков лендинга: сетка карточек, каждая раскрывается */
+.vv-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin: 0 0 .9rem; }
+.vv-tiles > .wp-block-details { background: #fff; border: 1px solid var(--vv-border); border-radius: 10px; padding: 1rem 1.1rem; margin: 0; }
+.vv-tiles > .wp-block-details > summary { font-size: 1.1rem; }
+.vv-tiles > .wp-block-details[open] { grid-column: 1 / -1; }
+.vv-reviews .vv-tiles > .wp-block-details > summary { font-size: 1rem; font-weight: 400; }
+.vv-eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: .8rem; color: var(--vv-accent); margin: 0; }
+.vv-stars { color: var(--vv-accent); letter-spacing: .15em; margin: 0; }
+.vv-reviews .vv-num { font-size: 2.2rem; font-weight: 600; color: var(--vv-accent); margin: .2rem 0 0; line-height: 1; }
+.vv-gold-btn .wp-block-button__link { background: var(--vv-accent) !important; color: #fff !important; border-radius: 50px; font-weight: 600; }
+.wp-block-details figcaption, .wp-block-gallery figcaption { font-size: .8rem; }
+@media (max-width: 700px) { .vv-tiles { grid-template-columns: 1fr; } }
+.wp-block-details .wp-block-image img { max-height: 420px; width: auto; display: block; }
+.wp-block-details .wp-block-gallery.has-nested-images figure.wp-block-image img { max-height: 320px; }
+.wp-block-details .wp-block-video video { max-height: 480px; width: auto; display: block; }
